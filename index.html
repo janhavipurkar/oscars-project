@@ -1,14 +1,211 @@
 <!DOCTYPE html>
 <html>
+
 <head>
-<meta charset="utf-8">
-<title>Who Gets Seen?</title>
-<style>
-</style>
+  <meta charset="utf-8">
+  <title>Who Gets Seen?</title>
+  <style>
+    body {
+      font-family: sans-serif;
+      max-width: 800px;
+      margin: auto;
+    }
+  </style>
 </head>
+
 <body>
-<script src="https://d3js.org/d3.v7.min.js"></script>
-<script>
-</script>
+  <h1>Who Gets Seen?</h1>
+
+  <h2>The world showed up</h2>
+  <p>Drag across the years to select them.</p>
+  <div id="timeline"></div>
+  <div id="regions"></div>
+
+  <script src="https://d3js.org/d3.v7.min.js"></script>
+  <script>
+    // europe stands out, every other region is gray
+    var europeColor = "steelblue";
+    var otherColor = "#bbb";
+
+    // regions always in the same order so the bars don't jump around
+    var regionOrder = ["Europe", "Asia", "Americas", "Africa", "Oceania"];
+
+    // size of the timeline chart
+    var width = 800;
+    var height = 250;
+    var margin = { top: 20, right: 20, bottom: 30, left: 40 };
+
+    // size of the regions chart
+    var regionHeight = 200;
+    var regionMargin = { top: 50, right: 120, bottom: 10, left: 80 };
+
+    // regions chart parts that updateRegions() needs
+    var regionSvg;
+    var regionX;
+    var regionY;
+
+    // load the cleaned submissions
+    d3.csv("data/submissions_clean.csv").then(function (data) {
+      // csv values come in as strings, so turn the number columns back into numbers
+      data.forEach(function (d) {
+        d.ceremony = +d.ceremony;
+        d.award_year = +d.award_year;
+      });
+
+      drawRegions();
+      drawTimeline(data);
+
+      // start with every year selected
+      updateRegions(data);
+    });
+
+    // bar chart of how many films were submitted each year, with a brush to pick years
+    function drawTimeline(data) {
+      // number of submissions for each year
+      var yearCounts = d3.rollups(data, (v) => v.length, (d) => d.award_year)
+        .map((d) => ({ year: d[0], count: d[1] }));
+
+      var svg = d3.select("#timeline").append("svg")
+        .attr("width", width)
+        .attr("height", height);
+
+      var xScale = d3.scaleBand()
+        .domain(yearCounts.map((d) => d.year))
+        .range([margin.left, width - margin.right])
+        .padding(0.1);
+
+      var yScale = d3.scaleLinear()
+        .domain([0, d3.max(yearCounts, (d) => d.count)])
+        .range([height - margin.bottom, margin.top]);
+
+      // one bar per year
+      svg.selectAll("rect")
+        .data(yearCounts)
+        .join("rect")
+        .attr("x", (d) => xScale(d.year))
+        .attr("y", (d) => yScale(d.count))
+        .attr("width", xScale.bandwidth())
+        .attr("height", (d) => yScale(0) - yScale(d.count))
+        .attr("fill", "#999");
+
+      // x axis, only label every 10th year so the labels don't overlap
+      svg.append("g")
+        .attr("transform", "translate(0," + (height - margin.bottom) + ")")
+        .call(d3.axisBottom(xScale).tickValues(xScale.domain().filter((d) => d % 10 == 0)));
+
+      svg.append("g")
+        .attr("transform", "translate(" + margin.left + ",0)")
+        .call(d3.axisLeft(yScale));
+
+      // brush along the x axis to pick a range of years
+      var brush = d3.brushX()
+        .extent([[margin.left, margin.top], [width - margin.right, height - margin.bottom]])
+        .on("brush end", brushed);
+
+      svg.append("g").call(brush);
+
+      function brushed(event) {
+        // no brush means all years
+        var selectedData = data;
+
+        if (event.selection) {
+          var x0 = event.selection[0];
+          var x1 = event.selection[1];
+
+          // keep the years whose bar middle is inside the brush
+          selectedData = data.filter((d) => {
+            var middle = xScale(d.award_year) + xScale.bandwidth() / 2;
+            return middle >= x0 && middle <= x1;
+          });
+        }
+
+        updateRegions(selectedData);
+      }
+    }
+
+    // sets up the empty regions chart once
+    function drawRegions() {
+      regionSvg = d3.select("#regions").append("svg")
+        .attr("width", width)
+        .attr("height", regionHeight);
+
+      // fixed 0 to 100% so the axis doesn't rescale while brushing
+      regionX = d3.scaleLinear()
+        .domain([0, 100])
+        .range([regionMargin.left, width - regionMargin.right]);
+
+      regionY = d3.scaleBand()
+        .domain(regionOrder)
+        .range([regionMargin.top, regionHeight - regionMargin.bottom])
+        .padding(0.2);
+
+      regionSvg.append("g")
+        .attr("transform", "translate(" + regionMargin.left + ",0)")
+        .call(d3.axisLeft(regionY));
+
+      regionSvg.append("g")
+        .attr("transform", "translate(0," + regionMargin.top + ")")
+        .call(d3.axisTop(regionX).tickFormat((d) => d + "%"));
+
+      // says which years are selected
+      regionSvg.append("text")
+        .attr("id", "selected-years")
+        .attr("x", regionMargin.left)
+        .attr("y", 15);
+    }
+
+    // redraws the region bars for the selected submissions
+    function updateRegions(selectedData) {
+      // percent of the selected submissions from each region
+      var regionShares = regionOrder.map((region) => {
+        var count = selectedData.filter((d) => d.region == region).length;
+        var percent = 0;
+        if (selectedData.length > 0) {
+          percent = count / selectedData.length * 100;
+        }
+        return { region: region, count: count, percent: percent };
+      });
+
+      regionSvg.selectAll("rect.region-bar")
+        .data(regionShares)
+        .join("rect")
+        .attr("class", "region-bar")
+        .attr("x", regionX(0))
+        .attr("y", (d) => regionY(d.region))
+        .attr("height", regionY.bandwidth())
+        .attr("fill", (d) => {
+          if (d.region == "Europe") {
+            return europeColor;
+          }
+          return otherColor;
+        })
+        .transition()
+        .duration(200)
+        .attr("width", (d) => regionX(d.percent) - regionX(0));
+
+      // percent and count at the end of each bar
+      regionSvg.selectAll("text.region-label")
+        .data(regionShares)
+        .join("text")
+        .attr("class", "region-label")
+        .attr("y", (d) => regionY(d.region) + regionY.bandwidth() / 2 + 4)
+        .transition()
+        .duration(200)
+        .attr("x", (d) => regionX(d.percent) + 5)
+        .text((d) => Math.round(d.percent) + "% (" + d.count + " films)");
+
+      // first and last year in the selection
+      var years = d3.extent(selectedData, (d) => d.award_year);
+      var countryCount = new Set(selectedData.map((d) => d.country)).size;
+
+      if (selectedData.length == 0) {
+        d3.select("#selected-years").text("No years selected");
+      } else {
+        d3.select("#selected-years").text(years[0] + " to " + years[1] + ": "
+          + selectedData.length + " films from " + countryCount + " countries");
+      }
+    }
+  </script>
 </body>
+
 </html>
