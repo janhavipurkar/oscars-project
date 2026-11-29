@@ -32,7 +32,7 @@ result_groups = {
     "Disqualified": "did not reach voters",
     "Withdrawn": "did not reach voters",
     "Not on the final list": "did not reach voters",
-    # uruguay 1993, the academy revoked the nomination
+    # uruguay 1992, nomination was revoked
     "Nominated and Disqualified": "did not reach voters",
 }
 data["result_group"] = data["result"].map(result_groups)
@@ -40,7 +40,7 @@ data["result_group"] = data["result"].map(result_groups)
 # add the UN region for each country
 data = data.merge(regions, on="country", how="left")
 
-# checks
+# quick checks
 print("rows:", len(data))
 print("rows with no result group:", data["result_group"].isna().sum())
 print("rows with no region:", data["region"].isna().sum())
