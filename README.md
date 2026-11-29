@@ -1,6 +1,6 @@
 # Who Gets Seen?
 
-My CS448B final project (Autumn 2026). I did this project on my own.
+CS448B final project, Autumn 2026, by Janhavi Purkar.
 
 It's an interactive article about the Oscar for Best International Feature Film (it was called Best Foreign Language Film until 2019). I looked at every film that countries have submitted since 1956 and which ones actually got nominated.
 
