@@ -4,6 +4,8 @@ CS448B final project, Autumn 2026, by Janhavi Purkar.
 
 It's an interactive article about the Oscar for Best International Feature Film (it was called Best Foreign Language Film until 2019). I looked at every film that countries have submitted since 1956 and which ones actually got nominated.
 
+You can see it here: https://janhavipurkar.github.io/oscars-project/
+
 ## Files
 
 - `index.html`: the article and the three charts, made with D3
