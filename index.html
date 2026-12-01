@@ -704,6 +704,31 @@
       details.append("p").text(plural(films.length, "film") + " submitted, "
         + plural(nominations, "nomination") + ", " + plural(wins, "win"));
 
+      // other countries with the same counts are hidden under the same dot
+      var startYear = +d3.select("#start-year").property("value");
+      var endYear = +d3.select("#end-year").property("value");
+      var stats = getCountryStats(startYear, endYear);
+      var clicked = stats.find((d) => d.country == country);
+      var sameSpot = stats.filter((d) => d.country != country && d.submitted > 0
+        && d.submitted == clicked.submitted && d.nominated == clicked.nominated);
+
+      // list them with links so they can still be opened
+      if (sameSpot.length > 0) {
+        var sameSpotText = details.append("p").text("Also at this spot: ");
+        sameSpot.forEach((d, i) => {
+          if (i > 0) {
+            sameSpotText.append("span").text(", ");
+          }
+          sameSpotText.append("a")
+            .attr("href", "#")
+            .text(d.country)
+            .on("click", (event) => {
+              event.preventDefault();
+              showCountry(d.country);
+            });
+        });
+      }
+
       // timeline with one dot per film it submitted
       var timelineHeight = 70;
       var timelineSvg = details.append("svg")
