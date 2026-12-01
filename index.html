@@ -56,7 +56,8 @@
     Europe's share of the nominations was, then click "Show me".</p>
   <div id="guess-chart"></div>
   <button id="show-button" disabled>Show me</button>
-  <p>In every decade, Europe's share of the nominations has stayed well above its share of the films. In the 2020s so
+  <p id="reveal-text" style="display: none;">In every decade, Europe's share of the nominations has stayed well above
+    its share of the films. In the 2020s so
     far, Europe has sent 39% of the films but gotten 70% of the nominations, although that's only 30 nominations since
     the decade isn't over yet. This doesn't tell us why it happens, and it could be down to things like the Academy's
     taste or how big some European film industries are, but it does show that where a film comes from affects whether it
@@ -75,8 +76,11 @@
 
   <h2>Every country's record</h2>
   <p>But it isn't just Europe against everyone else either, since 77 of the 141 countries have never been nominated, and
-    that includes 17 European countries. Egypt has sent 36 films and Portugal has sent 42, and neither has ever been
-    nominated, while France has 40 nominations from its 70 films. You can explore every country's record below.</p>
+    that includes 17 European countries. <a href="#" class="country-link" data-country="Egypt">Egypt</a> has sent 36
+    films and <a href="#" class="country-link" data-country="Portugal">Portugal</a> has sent 42, and neither has ever
+    been
+    nominated, while <a href="#" class="country-link" data-country="France">France</a> has 40 nominations from its 70
+    films. You can explore every country's record below.</p>
   <p class="instructions">Each dot is a country. Pick the years, search for a country, and click a dot to see its films.
   </p>
   <div id="explorer-controls">
@@ -441,6 +445,9 @@
         revealed = true;
         d3.select("#show-button").property("disabled", true);
 
+        // show the paragraph about the answer only after the reveal
+        d3.select("#reveal-text").style("display", "block");
+
         // key for the dashed line
         var keyX = width - guessMargin.right + 10;
         svg.append("line")
@@ -595,6 +602,13 @@
       updateExplorer();
 
       d3.select("#country-details").text("Click a dot to see that country's films.");
+
+      // country names in the text open that country in the explorer
+      d3.selectAll(".country-link").on("click", function (event) {
+        event.preventDefault();
+        showCountry(d3.select(this).attr("data-country"));
+        document.getElementById("explorer").scrollIntoView({ behavior: "smooth" });
+      });
     }
 
     // updates the dots for the chosen years and search
