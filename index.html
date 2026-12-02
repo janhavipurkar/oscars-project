@@ -11,6 +11,29 @@
       margin: auto;
     }
 
+    /* more space between lines so the paragraphs are easier to read */
+    p {
+      line-height: 1.6;
+    }
+
+    /* dark title card at the top, like the start of a film */
+    .title-card {
+      background: #222;
+      color: white;
+      padding: 30px;
+      margin-top: 20px;
+    }
+
+    /* the main takeaway under the title */
+    .subtitle {
+      font-size: 20px;
+    }
+
+    /* one line takeaway under each chart */
+    .takeaway {
+      font-weight: bold;
+    }
+
     /* how to use each chart */
     .instructions {
       font-style: italic;
@@ -25,9 +48,13 @@
 </head>
 
 <body>
-  <h1>Who Gets Seen?</h1>
-  <p>The Oscar for the rest of the world, and who actually gets nominated for it</p>
-  <p>By Janhavi Purkar</p>
+  <div class="title-card">
+    <h1>Who Gets Seen?</h1>
+    <p class="subtitle">Europe and the rest of the world send the Oscars almost the same number of films, but Europe
+      gets
+      about 7 out of every 10 nominations.</p>
+    <p>By Janhavi Purkar</p>
+  </div>
 
   <p>At the Oscars this year, one of the five films nominated for Best International Feature was Jafar Panahi's <i>It
       Was Just an Accident</i>, and it wasn't nominated for Iran. Panahi made it in secret without the Iranian
@@ -41,29 +68,36 @@
     1,541, but European films have gotten 249 of the 349 nominations. Looking at it another way, a European submission
     has been nominated 16.4% of the time, while a film from anywhere else has been nominated 6.5% of the time.</p>
 
-  <h2>The world showed up</h2>
+  <h2>More of the world is sending films than ever</h2>
   <p>When the category started in 1956, only 8 countries sent a film. For the most recent ceremony that number was 92,
     and over the years 141 different countries have taken part. Europe used to send most of the films, but that's
     changed a lot, and you can see it by picking different years below. For example, from 2000 to 2025 Europe sent 44%
     of the films, while Asia sent 31%.</p>
-  <p class="instructions">Drag across the years to select them.</p>
+  <p class="instructions">The blue part of each bar is Europe. It starts with 2000 to 2025 selected, but you can drag
+    across the bars to pick different years, and the chart underneath shows where those years' films came from. Click
+    outside the gray box to go back to all years.</p>
   <div id="timeline"></div>
   <div id="regions"></div>
+  <p class="takeaway">Europe went from sending most of the films to sending less than half of them.</p>
 
-  <h2>Who gets nominated?</h2>
+  <h2>But the nominations still mostly go to Europe</h2>
   <p>So if Europe's share of the films kept dropping, you'd expect its share of the nominations to drop too.</p>
-  <p class="instructions">The gray line is Europe's share of all submissions in each decade. Draw what you think
-    Europe's share of the nominations was, then click "Show me".</p>
+  <p class="instructions">The gray line is Europe's share of the films submitted in each decade. I've filled in Europe's
+    share of the nominations for the late 1950s, so drag across the chart to draw the rest of that line, then click
+    "Show me".</p>
   <div id="guess-chart"></div>
   <button id="show-button" disabled>Show me</button>
-  <p id="reveal-text" style="display: none;">In every decade, Europe's share of the nominations has stayed well above
-    its share of the films. In the 2020s so
-    far, Europe has sent 39% of the films but gotten 70% of the nominations, although that's only 30 nominations since
-    the decade isn't over yet. This doesn't tell us why it happens, and it could be down to things like the Academy's
-    taste or how big some European film industries are, but it does show that where a film comes from affects whether it
-    gets seen.</p>
+  <div id="reveal-text" style="display: none;">
+    <p class="takeaway">Even as Europe sent a smaller share of the films, it kept getting most of the nominations.</p>
+    <p>In every decade, Europe's share of the nominations has stayed well above its share of the films. In the 2020s so
+      far, Europe has sent 39% of the films but gotten 70% of the nominations, although that's only 30 nominations since
+      the decade isn't over yet. This doesn't tell us why it happens, and it could be down to things like the Academy's
+      taste or how big some European film industries are, but it does show that where a film comes from affects whether
+      it
+      gets seen.</p>
+  </div>
 
-  <h2>Who gets to speak for a country</h2>
+  <h2>Some films never even reach the voters</h2>
   <p>Some films never even make it to the voters. 61 submissions have been disqualified, withdrawn or left off the
     Academy's final list, and that's gone from 1 in the 1970s to 20 between 2020 and 2025. Not all of these are
     political, but some of them definitely are, for example in 2002 the Academy decided that Palestine "was not a
@@ -74,15 +108,16 @@
     compete because another country submitted their film, like Mohammad Rasoulof, who fled a prison sentence in Iran and
     whose film <i>The Seed of the Sacred Fig</i> was Germany's submission in 2024, and Panahi with France this year.</p>
 
-  <h2>Every country's record</h2>
+  <h2>Look up any country's record</h2>
   <p>But it isn't just Europe against everyone else either, since 77 of the 141 countries have never been nominated, and
     that includes 17 European countries. <a href="#" class="country-link" data-country="Egypt">Egypt</a> has sent 36
     films and <a href="#" class="country-link" data-country="Portugal">Portugal</a> has sent 42, and neither has ever
     been
     nominated, while <a href="#" class="country-link" data-country="France">France</a> has 40 nominations from its 70
     films. You can explore every country's record below.</p>
-  <p class="instructions">Each dot is a country. Pick the years, search for a country, and click a dot to see its films.
-  </p>
+  <p class="instructions">Each dot is a country. Dots above the blue dashed line get nominated more often than Europe's
+    average, and dots below the gray dashed line less often than everyone else's average. Click a dot or a country name
+    to see its films, or use the sliders and search box.</p>
   <div id="explorer-controls">
     From <input type="range" id="start-year" min="1956" max="2025" value="1956">
     <span id="start-year-label">1956</span>
@@ -91,6 +126,9 @@
     &nbsp; Search <input type="text" id="country-search" placeholder="Country name">
   </div>
   <div id="explorer"></div>
+  <p class="takeaway">Only 23 of the 141 countries get nominated more often than Europe's average, and 15 of those 23
+    are
+    European.</p>
   <div id="country-details"></div>
 
   <h2>Looking at all of this</h2>
@@ -129,7 +167,7 @@
     // size of the timeline chart
     var width = 800;
     var height = 250;
-    var margin = { top: 20, right: 20, bottom: 30, left: 40 };
+    var margin = { top: 20, right: 20, bottom: 30, left: 60 };
 
     // size of the regions chart
     var regionHeight = 200;
@@ -159,8 +197,6 @@
       drawRegions();
       drawTimeline(data);
 
-      // start with every year selected
-      updateRegions(data);
 
       drawGuessChart(data);
 
@@ -169,9 +205,13 @@
 
     // bar chart of submissions per year with a brush
     function drawTimeline(data) {
-      // number of submissions for each year
-      var yearCounts = d3.rollups(data, (v) => v.length, (d) => d.award_year)
-        .map((d) => ({ year: d[0], count: d[1] }));
+      // number of submissions for each year, and how many were from europe
+      var yearCounts = d3.rollups(data, (v) => v, (d) => d.award_year)
+        .map((d) => ({
+          year: d[0],
+          count: d[1].length,
+          europe: d[1].filter((film) => film.region == "Europe").length
+        }));
 
       var svg = d3.select("#timeline").append("svg")
         .attr("width", width)
@@ -187,14 +227,57 @@
         .range([height - margin.bottom, margin.top]);
 
       // one bar per year
-      svg.selectAll("rect")
+      var bars = svg.selectAll("rect.year-bar")
         .data(yearCounts)
         .join("rect")
+        .attr("class", "year-bar")
         .attr("x", (d) => xScale(d.year))
         .attr("y", (d) => yScale(d.count))
         .attr("width", xScale.bandwidth())
         .attr("height", (d) => yScale(0) - yScale(d.count))
-        .attr("fill", "#999");
+        .attr("fill", otherColor);
+
+      // europe's part of each bar in blue
+      var europeBars = svg.selectAll("rect.europe-bar")
+        .data(yearCounts)
+        .join("rect")
+        .attr("class", "europe-bar")
+        .attr("x", (d) => xScale(d.year))
+        .attr("y", (d) => yScale(d.europe))
+        .attr("width", xScale.bandwidth())
+        .attr("height", (d) => yScale(0) - yScale(d.europe))
+        .attr("fill", europeColor);
+
+      // hint and key in the empty top left corner
+      svg.append("text")
+        .attr("x", margin.left + 10)
+        .attr("y", margin.top + 15)
+        .style("font-style", "italic")
+        .text("Drag across the bars to pick years");
+
+      svg.append("rect")
+        .attr("x", margin.left + 10)
+        .attr("y", margin.top + 28)
+        .attr("width", 12)
+        .attr("height", 12)
+        .attr("fill", europeColor);
+
+      svg.append("text")
+        .attr("x", margin.left + 28)
+        .attr("y", margin.top + 39)
+        .text("Europe");
+
+      svg.append("rect")
+        .attr("x", margin.left + 90)
+        .attr("y", margin.top + 28)
+        .attr("width", 12)
+        .attr("height", 12)
+        .attr("fill", otherColor);
+
+      svg.append("text")
+        .attr("x", margin.left + 108)
+        .attr("y", margin.top + 39)
+        .text("Rest of the world");
 
       // x axis, label every 10th year
       svg.append("g")
@@ -205,30 +288,51 @@
         .attr("transform", "translate(" + margin.left + ",0)")
         .call(d3.axisLeft(yScale));
 
+      // y axis title
+      svg.append("text")
+        .attr("transform", "rotate(-90)")
+        .attr("x", -height / 2)
+        .attr("y", 18)
+        .attr("text-anchor", "middle")
+        .text("Films submitted");
+
+      // checks if a year's bar middle is inside the brush
+      function isSelected(year, selection) {
+        var middle = xScale(year) + xScale.bandwidth() / 2;
+        return middle >= selection[0] && middle <= selection[1];
+      }
+
       // brush along the x axis to pick a range of years
       var brush = d3.brushX()
         .extent([[margin.left, margin.top], [width - margin.right, height - margin.bottom]])
         .on("brush end", brushed);
 
-      svg.append("g").call(brush);
+      var brushGroup = svg.append("g").call(brush);
 
       function brushed(event) {
         // no brush means all years
         var selectedData = data;
 
         if (event.selection) {
-          var x0 = event.selection[0];
-          var x1 = event.selection[1];
-
-          // keep years whose bar middle is inside the brush
-          selectedData = data.filter((d) => {
-            var middle = xScale(d.award_year) + xScale.bandwidth() / 2;
-            return middle >= x0 && middle <= x1;
-          });
+          // keep the films from the selected years
+          selectedData = data.filter((d) => isSelected(d.award_year, event.selection));
         }
+
+        // selected bars stay dark, the rest fade
+        function barOpacity(d) {
+          if (!event.selection || isSelected(d.year, event.selection)) {
+            return 1;
+          }
+          return 0.3;
+        }
+        bars.style("opacity", barOpacity);
+        europeBars.style("opacity", barOpacity);
 
         updateRegions(selectedData);
       }
+
+      // start with 2000 to 2025 selected, same as the example in the text
+      brushGroup.call(brush.move, [xScale(2000), xScale(2025) + xScale.bandwidth()]);
     }
 
     // sets up the empty regions chart once
@@ -406,6 +510,30 @@
         .attr("stroke-width", 3)
         .attr("stroke-dasharray", "6,4");
 
+      // the first decade is filled in with the real value so the reader continues from it
+      decades[0].guess = decades[0].nominationPercent;
+
+      svg.append("circle")
+        .attr("cx", xScale(decades[0].label))
+        .attr("cy", yScale(decades[0].nominationPercent))
+        .attr("r", 5)
+        .attr("fill", europeColor);
+
+      svg.append("text")
+        .attr("x", xScale(decades[0].label))
+        .attr("y", yScale(decades[0].nominationPercent) - 10)
+        .attr("text-anchor", "middle")
+        .attr("fill", europeColor)
+        .text(Math.round(decades[0].nominationPercent) + "%");
+
+      // hint in the empty bottom part of the chart, goes away once the reader starts drawing
+      var drawHint = svg.append("text")
+        .attr("x", xScale(decades[3].label))
+        .attr("y", yScale(20))
+        .attr("text-anchor", "middle")
+        .style("font-style", "italic")
+        .text("Drag across here to draw the rest of the nominations line");
+
       // invisible rect that catches the dragging
       var drawArea = svg.append("rect")
         .attr("x", guessMargin.left)
@@ -424,9 +552,11 @@
             return;
           }
 
-          // closest decade to the mouse
+          drawHint.remove();
+
+          // closest decade to the mouse, the first decade is already filled in
           var index = Math.round((event.x - xScale(decades[0].label)) / xScale.step());
-          index = Math.max(0, Math.min(decades.length - 1, index));
+          index = Math.max(1, Math.min(decades.length - 1, index));
 
           // keep the guess between 0 and 100%
           var percent = yScale.invert(event.y);
@@ -504,6 +634,34 @@
           .delay(1500)
           .style("opacity", 1);
 
+        // shade the gap between the two lines once the real line is drawn
+        var gapArea = d3.area()
+          .x((d) => xScale(d.label))
+          .y0((d) => yScale(d.submissionPercent))
+          .y1((d) => yScale(d.nominationPercent));
+
+        svg.append("path")
+          .datum(decades)
+          .attr("d", gapArea)
+          .attr("fill", europeColor)
+          .style("opacity", 0)
+          .lower()
+          .transition()
+          .delay(1500)
+          .style("opacity", 0.15);
+
+        // label the gap for the last decade
+        var last = decades[decades.length - 1];
+        svg.append("text")
+          .attr("x", xScale(last.label) + 10)
+          .attr("y", yScale((last.nominationPercent + last.submissionPercent) / 2) + 4)
+          .attr("font-weight", "bold")
+          .text(Math.round(last.nominationPercent - last.submissionPercent) + "-point gap")
+          .style("opacity", 0)
+          .transition()
+          .delay(1500)
+          .style("opacity", 1);
+
         // moved down so it doesn't overlap the last label
         svg.append("text")
           .attr("x", xScale(decades[decades.length - 1].label) + 10)
@@ -526,6 +684,7 @@
     var explorerSvg;
     var explorerX;
     var explorerY;
+    var averageGroup;
     var selectedCountry = null;
 
     // colorbrewer yellow-orange-brown, lightest is not nominated, darkest is won
@@ -594,6 +753,9 @@
         .attr("text-anchor", "middle")
         .text("Nominations (including wins)");
 
+      // group for the average lines so they sit under the dots
+      averageGroup = explorerSvg.append("g");
+
       // redraw when the sliders or the search box change
       d3.select("#start-year").on("input", updateExplorer);
       d3.select("#end-year").on("input", updateExplorer);
@@ -632,6 +794,52 @@
       function matchesSearch(d) {
         return searchText != "" && d.country.toLowerCase().includes(searchText);
       }
+
+      // average nominations per film for europe and everyone else in these years
+      var europeStats = stats.filter((d) => d.region == "Europe");
+      var otherStats = stats.filter((d) => d.region != "Europe");
+      var europeRate = d3.sum(europeStats, (d) => d.nominated) / d3.sum(europeStats, (d) => d.submitted);
+      var otherRate = d3.sum(otherStats, (d) => d.nominated) / d3.sum(otherStats, (d) => d.submitted);
+      var averages = [
+        { name: "Europe average", rate: europeRate, color: europeColor },
+        { name: "Everyone else", rate: otherRate, color: "#999" }
+      ];
+
+      var maxX = explorerX.domain()[1];
+      var maxY = explorerY.domain()[1];
+
+      // lines stop at the top of the chart if they're too steep
+      function lineEndX(rate) {
+        return Math.min(maxX, maxY / rate);
+      }
+
+      averageGroup.selectAll("line")
+        .data(averages)
+        .join("line")
+        .attr("stroke", (d) => d.color)
+        .attr("stroke-width", 2)
+        .attr("stroke-dasharray", "6,4")
+        .attr("x1", explorerX(0))
+        .attr("y1", explorerY(0))
+        .transition()
+        .duration(500)
+        .attr("x2", (d) => explorerX(lineEndX(d.rate)))
+        .attr("y2", (d) => explorerY(lineEndX(d.rate) * d.rate));
+
+      averageGroup.selectAll("text")
+        .data(averages)
+        .join("text")
+        .attr("text-anchor", "end")
+        .attr("fill", (d) => d.color)
+        // white outline so the labels are readable over the dots
+        .attr("stroke", "white")
+        .attr("stroke-width", 4)
+        .attr("paint-order", "stroke")
+        .text((d) => d.name + ": " + (d.rate * 100).toFixed(1) + " nominations per 100 films")
+        .transition()
+        .duration(500)
+        .attr("x", (d) => explorerX(lineEndX(d.rate)))
+        .attr("y", (d) => explorerY(lineEndX(d.rate) * d.rate) - 8);
 
       var dots = explorerSvg.selectAll("circle.country-dot")
         .data(stats, (d) => d.country)
@@ -691,15 +899,46 @@
         .text((d) => d.country + ": " + plural(d.submitted, "film") + ", " + plural(d.nominated, "nomination"));
 
       // names next to the countries that match the search
-      var matches = stats.filter((d) => matchesSearch(d) && d.submitted > 0);
+      var labeled = stats.filter((d) => matchesSearch(d) && d.submitted > 0);
 
-      explorerSvg.selectAll("text.search-label")
-        .data(matches, (d) => d.country)
-        .join("text")
-        .attr("class", "search-label")
-        .attr("x", (d) => explorerX(d.submitted) + 9)
-        .attr("y", (d) => explorerY(d.nominated) + 4)
-        .text((d) => d.country);
+      // with no search, label the countries from the text
+      if (searchText == "") {
+        var storyCountries = ["France", "Egypt", "Portugal"];
+        labeled = stats.filter((d) => storyCountries.includes(d.country) && d.submitted > 0);
+      }
+
+      // labels go on the left of dots near the right edge so they don't get cut off
+      function labelX(d) {
+        if (d.submitted > 60) {
+          return explorerX(d.submitted) - 9;
+        }
+        return explorerX(d.submitted) + 9;
+      }
+
+      explorerSvg.selectAll("text.dot-label")
+        .data(labeled, (d) => d.country)
+        // new labels start next to their dot instead of flying in from the corner
+        .join((enter) => enter.append("text")
+          .attr("x", (d) => labelX(d))
+          .attr("y", (d) => explorerY(d.nominated) - 8))
+        .attr("class", "dot-label")
+        .attr("text-anchor", (d) => {
+          if (d.submitted > 60) {
+            return "end";
+          }
+          return "start";
+        })
+        // white outline so the names are readable over other dots
+        .attr("stroke", "white")
+        .attr("stroke-width", 4)
+        .attr("paint-order", "stroke")
+        // labels don't block clicks on the dots under them
+        .style("pointer-events", "none")
+        .text((d) => d.country)
+        .transition()
+        .duration(500)
+        .attr("x", (d) => labelX(d))
+        .attr("y", (d) => explorerY(d.nominated) - 8);
     }
 
     // shows one country's films as a timeline and table
