@@ -68,7 +68,7 @@
     1,541, but European films have gotten 249 of the 349 nominations. Looking at it another way, a European submission
     has been nominated 16.4% of the time, while a film from anywhere else has been nominated 6.5% of the time.</p>
 
-  <h2>More of the world is sending films than ever</h2>
+  <h2>Far more countries send films now than in 1956</h2>
   <p>When the category started in 1956, only 8 countries sent a film. For the most recent ceremony that number was 92,
     and over the years 141 different countries have taken part. Europe used to send most of the films, but that's
     changed a lot, and you can see it by picking different years below. For example, from 2000 to 2025 Europe sent 44%
@@ -84,21 +84,20 @@
   <p>So if Europe's share of the films kept dropping, you'd expect its share of the nominations to drop too.</p>
   <p class="instructions">The gray line is Europe's share of the films submitted in each decade. I've filled in Europe's
     share of the nominations for the late 1950s, so drag across the chart to draw the rest of that line, then click
-    "Show me".</p>
+    "Show me the real line".</p>
   <div id="guess-chart"></div>
-  <button id="show-button" disabled>Show me</button>
+  <button id="show-button" disabled>Show me the real line</button>
   <div id="reveal-text" style="display: none;">
     <p class="takeaway">Even as Europe sent a smaller share of the films, it kept getting most of the nominations.</p>
     <p>In every decade, Europe's share of the nominations has stayed well above its share of the films. In the 2020s so
       far, Europe has sent 39% of the films but gotten 70% of the nominations, although that's only 30 nominations since
       the decade isn't over yet. This doesn't tell us why it happens, and it could be down to things like the Academy's
       taste or how big some European film industries are, but it does show that where a film comes from affects whether
-      it
-      gets seen.</p>
+      it gets seen.</p>
   </div>
 
   <h2>Some films never even reach the voters</h2>
-  <p>Some films never even make it to the voters. 61 submissions have been disqualified, withdrawn or left off the
+  <p>61 submissions have been disqualified, withdrawn or left off the
     Academy's final list, and that's gone from 1 in the 1970s to 20 between 2020 and 2025. Not all of these are
     political, but some of them definitely are, for example in 2002 the Academy decided that Palestine "was not a
     country" and couldn't submit <i>Divine Intervention</i>, and then reversed that decision the following year. That
@@ -109,7 +108,7 @@
     whose film <i>The Seed of the Sacred Fig</i> was Germany's submission in 2024, and Panahi with France this year.</p>
 
   <h2>Look up any country's record</h2>
-  <p>But it isn't just Europe against everyone else either, since 77 of the 141 countries have never been nominated, and
+  <p>It also isn't just Europe against everyone else, since 77 of the 141 countries have never been nominated, and
     that includes 17 European countries. <a href="#" class="country-link" data-country="Egypt">Egypt</a> has sent 36
     films and <a href="#" class="country-link" data-country="Portugal">Portugal</a> has sent 42, and neither has ever
     been
@@ -126,9 +125,8 @@
     &nbsp; Search <input type="text" id="country-search" placeholder="Country name">
   </div>
   <div id="explorer"></div>
-  <p class="takeaway">Only 23 of the 141 countries get nominated more often than Europe's average, and 15 of those 23
-    are
-    European.</p>
+  <p class="takeaway">Across all the years, only 23 of the 141 countries get nominated more often than Europe's average,
+    and 15 of those 23 are European.</p>
   <div id="country-details"></div>
 
   <h2>Looking at all of this</h2>
@@ -417,8 +415,8 @@
         if (countryCount == 1) {
           countryText = "1 country";
         }
-        d3.select("#selected-years").text(years[0] + " to " + years[1] + ": "
-          + plural(selectedData.length, "film") + " from " + countryText);
+        d3.select("#selected-years").text(years[0] + " to " + years[1] + ": where the "
+          + plural(selectedData.length, "film") + " came from (" + countryText + ")");
       }
     }
 
@@ -801,7 +799,7 @@
       var europeRate = d3.sum(europeStats, (d) => d.nominated) / d3.sum(europeStats, (d) => d.submitted);
       var otherRate = d3.sum(otherStats, (d) => d.nominated) / d3.sum(otherStats, (d) => d.submitted);
       var averages = [
-        { name: "Europe average", rate: europeRate, color: europeColor },
+        { name: "Europe", rate: europeRate, color: europeColor },
         { name: "Everyone else", rate: otherRate, color: "#999" }
       ];
 
@@ -826,9 +824,10 @@
         .attr("x2", (d) => explorerX(lineEndX(d.rate)))
         .attr("y2", (d) => explorerY(lineEndX(d.rate) * d.rate));
 
-      averageGroup.selectAll("text")
+      explorerSvg.selectAll("text.average-label")
         .data(averages)
         .join("text")
+        .attr("class", "average-label")
         .attr("text-anchor", "end")
         .attr("fill", (d) => d.color)
         // white outline so the labels are readable over the dots
@@ -870,6 +869,9 @@
 
       // put search matches on top of the other dots
       dots.filter((d) => matchesSearch(d)).raise();
+
+      // average labels on top of the dots so they can be read
+      explorerSvg.selectAll("text.average-label").raise();
 
       // countries with no films in these years shrink to 0
       dots.transition()
